@@ -1,4 +1,18 @@
 package org.firstinspires.ftc.teamcode;
 
-public class whichIsWhatISaid {
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+@TeleOp(name = "SamyakPMen")
+public class whichIsWhatISaid extends OpMode {
+
+    @Override
+    public void init(){
+
+    }
+
+    @Override
+    public void loop(){
+
+    }
 }
