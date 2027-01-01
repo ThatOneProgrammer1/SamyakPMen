@@ -37,7 +37,7 @@ public class whichIsWhatISaid extends OpMode {
 
         shooter_servo = hardwareMap.get(Servo.class, "ss");
 
-        shooter_left.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooter_right.setDirection(DcMotorSimple.Direction.REVERSE);
 
     }
 
@@ -49,10 +49,11 @@ public class whichIsWhatISaid extends OpMode {
 
         // both a and b
         intake.setPower(gamepad1.a ? 1.0 : gamepad1.b ? -1.0 : 0.0);
-        indexer.setPower(gamepad1.a ? 1.0 : 0.0);
 
         // both x and y
         indexer.setPower(gamepad1.x ? 1.0 : gamepad1.y ? -1.0 : 0.0);
+        if (!gamepad1.x && !gamepad1.y) indexer.setPower(gamepad1.a ? 1.0 : (gamepad1.left_trigger_pressed ? 0.1 : 0.0));
+
         if(gamepad1.dpadUpWasPressed()){
             shooterPower += 0.025;
         }
@@ -61,6 +62,8 @@ public class whichIsWhatISaid extends OpMode {
         }
         shooter_left.setPower(gamepad1.right_trigger_pressed ? shooterPower : 0.0);
         shooter_right.setPower(gamepad1.right_trigger_pressed ? shooterPower : 0.0);
+
+
 
         telemetry.addLine("shooter power: " + String.valueOf(shooterPower));
 
